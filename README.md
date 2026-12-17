@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Call Sheet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A tiny call sheet app for a film shoot. Enter the shoot day, add scenes and cast, and view a clean, time-ordered sheet on your phone.
 
-Currently, two official plugins are available:
+**Live app:** [your Vercel link]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Shoot day details: date, location and general call time
+- Add and remove scenes (number, description, time)
+- Add and remove cast (actor, character, call time)
+- Call sheet view sorted by time, built for phones
+- Light and dark mode
+- Data saved in the browser (localStorage), no sign-in
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How to use
 
-## Expanding the ESLint configuration
+1. Open the **Edit** tab and fill in the shoot day.
+2. Add scenes and cast members.
+3. Open the **Call sheet** tab to see the schedule in time order.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React + TypeScript + Vite
+- Plain CSS
+- No state library. State lives in `App` and is saved with a small `useLocalStorage` hook.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Build for production:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run build
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+├── components/   DayForm, SceneForm, CastForm, ItemList, CallSheet
+├── hooks/        useLocalStorage
+├── utils/        schedule (build and sort timeline), id
+├── types.ts
+└── App.tsx
+```
+
+## Notes
+
+- Times are stored as 24-hour text (`"09:00"`), so they sort correctly.
+- Data is saved per browser. Another device will see its own empty sheet.
+
+## AI use
+
+I used Claude as a tutor and pair programmer for planning, first drafts and explanations. I reviewed, renamed and adjusted the code myself.
+
+## Cut and next steps
+
+- **Cut:** tests, AI paste helper, share button, editing existing entries.
+- **Next:** tests for time sorting, print styles, editing entries, merging the two forms into one.
