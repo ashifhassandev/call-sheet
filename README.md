@@ -54,10 +54,6 @@ src/
 - Times are stored as 24-hour text (`"09:00"`), so they sort correctly.
 - Data is saved per browser. Another device will see its own empty sheet.
 
-## AI use
-
-I used Claude as a tutor and pair programmer for planning, first drafts and explanations. I reviewed, renamed and adjusted the code myself.
-
 ## Cut and next steps
 
 - **Cut:** tests, AI paste helper, share button, editing existing entries.
